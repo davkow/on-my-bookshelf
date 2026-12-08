@@ -14,7 +14,7 @@ DELETE
 
 ## Parameters
 
-| Property name | Type   | Description |
+| Parameter name | Type   | Description |
 | -------------- | ------ | ------------ |
 | `id`      | integer | The record ID of the user to delete |
 
@@ -33,7 +33,7 @@ None
 
 The response returns a user matching the specified `id`, and deletes the object in the database.
 
-```
+```json
 {
     "last_name": "Leblanc",
     "first_name": "Alix",

@@ -1,1 +1,1 @@
-json-server -w on-my-bookshelf_db-source.json
+json-server -w on-my-bookshelf_simplified-db-source.json

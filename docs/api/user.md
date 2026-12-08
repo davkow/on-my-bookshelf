@@ -15,7 +15,7 @@ Contains information about the users of the service.
 
 Sample `user` resource
 
-```js
+```json
 
 {
     "last_name": "Leblanc",

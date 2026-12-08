@@ -20,7 +20,7 @@ POST
 
 | Header name | Description | Required | Value |
 | -------------- | ------ | ------------ |------------ |
-| Content-type | The format of the data to be posted. | Required | application/json |
+| Content-Type | The format of the data to be posted. | Required | application/json |
 | Basic Auth | A security checkpoint that requires transmission of a username and password with every request. | Required | Basic authentication is a simple authentication scheme that is built into the HTTP protocol. |
 
 
@@ -40,28 +40,28 @@ The POST body should look something like this. You can change the values of each
 
 **Example**
 
-```js
+```json
 {
     "user_id": "7",
-    "title": "The Great Gatsy",
+    "title": "The Great Gatsby",
     "author": "F. Scott Fitzgerald"
 }
 ```
 
 ## Return body
 
-Example of the respsonse. 
+Example of the response. 
 
 The title and author are same as what was used in the **Request body**. The `id` is automatically generated when the new book object is created. 
 
 **Example**
 
-```js
+```json
 {
-    "id": "9af1"
+    "id": "9af1",
     "user_id": "7",
     "title": "The Great Gatsby",
-    "author": "F. Scott Fitzgerald",
+    "author": "F. Scott Fitzgerald"
 }
 ```
 ## Return status

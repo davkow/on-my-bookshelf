@@ -23,7 +23,7 @@ POST
 
 | Header name | Description | Required | Value |
 | -------------- | ------ | ------------ |------------ |
-| Content-type | The format of the data to be posted. | Required | application/json |
+| Content-Type | The format of the data to be posted. | Required | application/json |
 | Basic Auth | A security checkpoint that requires transmission of a username and password with every request. | Required | Basic authentication is a simple authentication scheme that is built into the HTTP protocol. |
 
 
@@ -43,25 +43,25 @@ The POST body should look something like this. You can change the values of each
 
 **Example**
 
-```js
+```json
 {
     "last_name": "Smith",
     "first_name": "John",
-    "email": "j.smith@example.com",
+    "email": "j.smith@example.com"
 }
 ```
 
 ## Return body
 
-Example of the respsonse. 
+Example of the response. 
 
 The `first_name`, `last_name` and `email` were included in the **Request body** to reflect adding a new user. The response includes the `id` of the new user. The `id` is automatically generated when the new user is created.
 
 **Example**
 
-```js
+```json
 {
-    "id": "1d1b"
+    "id": "1d1b",
     "last_name": "Smith",
     "first_name": "John",
     "email": "j.smith@example.com"

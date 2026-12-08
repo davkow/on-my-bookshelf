@@ -18,12 +18,12 @@ the service first.
 
 Sample `book` resource
 
-```js
+```json
 
 {
     "user_id": 2,
     "title": "Gigi",
-    "author": "Collette",
+    "author": "Colette",
     "read_status": "reading",
     "rating": null,
     "book_status": "bookshelf",

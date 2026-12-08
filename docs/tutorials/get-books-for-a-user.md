@@ -18,13 +18,13 @@ This tutorial assumes you have set the `server_url` variable in Postman to `http
 
 Retrieving books for a specific user from the service requires sending a `GET` request to the appropriate endpoint with the ID of a user.
 
-To retreive books for a specific user:
+To retrieve books for a specific user:
 
 1. Ensure your local service is running. If not, start it by navigating to the API directory and running the JSON server with the following command:
 
     ```shell
-    cd <your-github-workspace>/my-bookshelf-service/api
-    json-server -w on-my-bookshelf_simplified_db-source.json
+    cd <your-github-workspace>/on-my-bookshelf/api
+    json-server -w on-my-bookshelf_simplified-db-source.json
     ```
 
 1. Open the Postman app on your desktop.
@@ -49,7 +49,7 @@ To retreive books for a specific user:
         {
         "user_id": 1,
         "title": "Anna Karenina",
-        "author": "Leo Tolstory",
+        "author": "Leo Tolstoy",
         "read_status": "read",
         "rating": 4,
         "book_status": "loaned",
@@ -60,7 +60,6 @@ To retreive books for a specific user:
        "user_id": 1,
        "title": "The Years",
        "author": "Annie Ernaux",
-       "private": "false",
        "read_status": "reading",
        "rating": null,
        "book_status": "bookshelf",
@@ -69,7 +68,7 @@ To retreive books for a specific user:
     ]
     ```
 
-This completes the tuorial for getting books for a user.
+This completes the tutorial for getting books for a user.
 
 ## Other tutorial topics
 

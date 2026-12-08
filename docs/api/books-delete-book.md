@@ -14,7 +14,7 @@ DELETE
 
 ## Parameters
 
-| Property name  | Type    | Description                         |
+| Parameter name  | Type    | Description                         |
 | -------------- | ------- | ----------------------------------- |
 | `id`      | integer | The record ID of the book to delete |
 
@@ -36,9 +36,9 @@ The response returns a book matching the specified `id`, and deletes the object 
 
 **Example**
 
-```
+```json
 {
-    "user_id: 2,
+    "user_id": 2,
     "title": "Gigi",
     "author": "Colette",
     "read_status": "reading",
@@ -55,7 +55,7 @@ The response returns a book matching the specified `id`, and deletes the object 
 | 200 | Success | Action completed successfully |
 | 202 | Accepted| Action has been queued |
 | 204 | No Content| Action has been performed, but the response does not include an entity |
-| 404 | Error | Specified user record not found |
+| 404 | Error | Specified book record not found |
 |  ECONNREFUSED | N/A | Service is offline. Start the service and try again. |
 
 ## Related information
