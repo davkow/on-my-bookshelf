@@ -13,6 +13,8 @@ Make sure to complete the [Prerequisites for using the on-my-bookshelf Service](
 This tutorial assumes you have set the `server_url` variable in Postman to `http://localhost:3000`. 
 If you are **not** using variables in Postman, replace all occurrences of `{server_url}` in these examples with `http://localhost:3000`. For more information on using environments and variables in Postman, see [Using Variables inside Postman](https://blog.postman.com/using-variables-inside-postman-and-collection-runner/).
 
+**Note:** The on-my-bookshelf service is a mock API that accepts requests without credentials, so the steps in this tutorial do not add an `Authorization` header. The reference pages list Basic Auth as required to show how a real service would work. For details, see [Security](../api/quickstart.md#security).
+
 ## Search for a user by email, name, or user ID
 
 To search for a user by email, name, or ID from the service requires sending a `GET` request to the appropriate endpoint.

@@ -23,7 +23,7 @@ DELETE
 | Header name | Description | Required | Values |
 | -------------- | ------ | ------------ |------------ |
 | Content-Type | The format of the data to be posted. | Optional | application/json. Default value. |
-| Basic Auth | A security checkpoint that requires transmission of a username and password with every request. | Required | Basic authentication is a simple authentication scheme that is built into the HTTP protocol. |
+| Authorization | Credentials for Basic authentication: a username and password, Base64-encoded. The mock service does not check them. | Required | `Basic <base64 of username:password>` |
 | Accept | The format of the data to be returned. | Optional | application/json. Default value. |
 
 ## Request body

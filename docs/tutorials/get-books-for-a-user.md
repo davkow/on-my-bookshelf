@@ -14,6 +14,8 @@ Make sure to complete the [Prerequisites for using the on-my-bookshelf Service](
 
 This tutorial assumes you have set the `server_url` variable in Postman to `http://localhost:3000`. If you are **not** using variables in Postman, replace all occurrences of `{server_url}` in these examples with `http://localhost:3000`. For more information on using environments and variables in Postman, see [Using Variables inside Postman](https://blog.postman.com/using-variables-inside-postman-and-collection-runner/).
 
+**Note:** The on-my-bookshelf service is a mock API that accepts requests without credentials, so the steps in this tutorial do not add an `Authorization` header. The reference pages list Basic Auth as required to show how a real service would work. For details, see [Security](../api/quickstart.md#security).
+
 ## Retrieve books for a specific user
 
 Retrieving books for a specific user from the service requires sending a `GET` request to the appropriate endpoint with the ID of a user.
@@ -47,24 +49,23 @@ To retrieve books for a specific user:
     ```json
     [
         {
-        "user_id": 1,
-        "title": "Anna Karenina",
-        "author": "Leo Tolstoy",
-        "read_status": "read",
-        "rating": 4,
-        "book_status": "loaned",
-        "id": "2"
-       },
-
-       {
-       "user_id": 1,
-       "title": "The Years",
-       "author": "Annie Ernaux",
-       "read_status": "reading",
-       "rating": null,
-       "book_status": "bookshelf",
-       "id": "3"
-       }
+            "user_id": 1,
+            "title": "Anna Karenina",
+            "author": "Leo Tolstoy",
+            "read_status": "read",
+            "rating": 4,
+            "book_status": "loaned",
+            "id": "2"
+        },
+        {
+            "user_id": 1,
+            "title": "The Years",
+            "author": "Annie Ernaux",
+            "read_status": "reading",
+            "rating": null,
+            "book_status": "bookshelf",
+            "id": "3"
+        }
     ]
     ```
 
