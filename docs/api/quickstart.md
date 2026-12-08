@@ -15,9 +15,9 @@ If you:
 You are already enrolled and can continue working with the service. 
 
 * **Are new to the service:**<br>
-  There are commonly used tools/appplications you may have already have installed, including GitHub, Postman, node.js, json-server, and Homebrew (macOS only). 
+  There are commonly used tools/applications you may already have installed, including GitHub, Postman, node.js, json-server, and Homebrew (macOS only). 
   
-  To confirm if you have everything installed, and for the complete step-by-step instructions for set up (on both macOs and Microsoft Windows) see [Prerequisites](../tutorials/prereqs.md).
+  To confirm if you have everything installed, and for the complete step-by-step instructions for set up (on both macOS and Microsoft Windows) see [Prerequisites](../tutorials/prereqs.md).
 
 ## Security
 
@@ -26,7 +26,7 @@ You are already enrolled and can continue working with the service.
 
 ## Make a first API call
 
-After completing set up - ***including*** creating and checking out a test branch of your fork as covered in step 1 of [Test your development system](../tutorials/prereqs.md/#test-your-development-system) - you can try making a first request to to list all the books.
+After completing set up - ***including*** creating and checking out a test branch of your fork as covered in step 1 of [Test your development system](../tutorials/prereqs.md#test-your-development-system) - you can try making a first request to list all the books.
 
 ### Steps
 1. Open Postman.
@@ -39,7 +39,7 @@ After completing set up - ***including*** creating and checking out a test branc
    **Example** The first two books:
    
 
-   ```js
+   ```json
    [   
       {
       "user_id": 2,

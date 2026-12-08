@@ -37,4 +37,4 @@ For detailed descriptions of the service's resources, refer to the [API referenc
 
 A page you can review for troubleshooting help: [Handling errors in the on-my-bookshelf Service](api/error-handling.md)
 
-To contact support: help@on-my-booshelf-service-public.com
+To contact support: help@on-my-bookshelf-service-public.com

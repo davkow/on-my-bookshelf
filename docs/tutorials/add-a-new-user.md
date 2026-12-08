@@ -8,7 +8,7 @@ Expect this tutorial to take about 15 minutes to complete.
 
 Make sure to complete the [Prerequisites for using the on-my-bookshelf Service](prereqs.md) on the development system you use for the tutorial.
 
-**Recommendation:** If you are using a fork of the on-my-bookshelf repo, create a new (working) branch to do this tutorial. This will help prevent a mistake from affecting your work in any another branch.   
+**Recommendation:** If you are using a fork of the on-my-bookshelf repo, create a new (working) branch to do this tutorial. This will help prevent a mistake from affecting your work in any other branch.   
 
 This tutorial assumes you have set the `server_url` variable in Postman to `http://localhost:3000`. 
 If you are **not** using variables in Postman, replace all occurrences of `{server_url}` in these examples with `http://localhost:3000`. For more information on using environments and variables in Postman, see [Using Variables inside Postman](https://blog.postman.com/using-variables-inside-postman-and-collection-runner/).
@@ -22,7 +22,7 @@ You can add a new user in the on-my-bookshelf service. To do this, `POST` a new 
 1. Ensure your local service is running. If not, start it by navigating to the API directory and running the JSON server with the following command:
 
     ```shell
-    cd <your-github-workspace>/my-bookshelf-service/api
+    cd <your-github-workspace>/on-my-bookshelf/api
     json-server -w on-my-bookshelf_simplified-db-source.json
     ```
 

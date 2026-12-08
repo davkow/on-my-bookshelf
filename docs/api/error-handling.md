@@ -21,7 +21,8 @@ Summary of the most frequent HTTP status codes returned by the RESTful API and t
 
 | **HTTP Status Code** | Status Text | Description | Common Causes |
 | ----------- | -------- | --------- | -------- |
-| **200** | OK | The request succeeded. The exact result depends on the HTTP method used. With `GET`, the requested resource is returned. With `POST`, a new resource is created or updated. | N/A | **400** | Bad Request | The request was unacceptable, often due to missing a required parameter or malformed request body. | Missing required parameters, malformed JSON, or invalid data formats. |
+| **200** | OK | The request succeeded. The exact result depends on the HTTP method used. With `GET`, the requested resource is returned. With `POST`, a new resource is created or updated. | N/A |
+| **400** | Bad Request | The request was unacceptable, often due to missing a required parameter or malformed request body. | Missing required parameters, malformed JSON, or invalid data formats. |
 | **404** | Not Found | The requested resource does not exist. | Incorrect endpoint URL, attempting to access non-existent resources, or typo in the request. |
 | **405** | Method Not Allowed    | The HTTP method used is not supported by the endpoint. | Using an inappropriate HTTP method, like sending `GET` instead of `POST`, or trying to delete where only updates are allowed. |
 | **500** | Internal Server Error | The server encountered an unexpected condition that prevented it from fulfilling the request. | A generic server-side issue, such as a crash, unhandled exceptions, or resource constraints. |

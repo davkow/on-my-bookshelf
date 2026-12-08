@@ -4,7 +4,7 @@ layout: page
 
 # Get all books
 
-Returns an array of [`books`](books.md) objects that contain all users that have registered with the service.
+Returns an array of [`books`](books.md) objects that contain all books stored in the service.
 
 ## URL
 
@@ -16,7 +16,7 @@ Returns an array of [`books`](books.md) objects that contain all users that have
 
 GET
 
-## Paramaters
+## Parameters
 
 None
 
@@ -33,7 +33,7 @@ None
 
 ## Return body
 
-```js
+```json
 [   
     {
       "user_id": 2,

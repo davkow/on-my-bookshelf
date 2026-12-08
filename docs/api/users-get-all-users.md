@@ -16,7 +16,7 @@ Returns an array of [`user`](user.md) objects that contain all users that have r
 
 GET
 
-## Paramaters
+## Parameters
 
 None
 
@@ -32,19 +32,19 @@ None
 
 ## Return body
 
-```js
+```json
 [
     {
         "last_name": "Leblanc",
         "first_name": "Alix",
         "email": "a.leblanc@example.com",
-        "user_id": 1
+        "id": 1
     },
     {
         "last_name": "Michaud",
         "first_name": "Genevieve",
         "email": "g.michaud@example.com",
-        "user_id": 2
+        "id": 2
     },
     ...
 ]

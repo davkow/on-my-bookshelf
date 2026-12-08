@@ -60,7 +60,7 @@ Instructions: [Forking a repository](https://docs.github.com/en/pull-requests/co
 
 1. If the service is running correctly, you should see a list of users from the service, such as in this example.
 
-    ```js
+    ```json
     [
         {
             "last_name": "Leblanc",
@@ -75,6 +75,7 @@ Instructions: [Forking a repository](https://docs.github.com/en/pull-requests/co
             "id": 2
         },
         ...
+    ]
     ```
 
 If you do not see the list of users, or receive an error in any step
