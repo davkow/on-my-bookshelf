@@ -16,7 +16,7 @@ DELETE
 
 | Parameter name | Type   | Description |
 | -------------- | ------ | ------------ |
-| `id`      | integer | The record ID of the user to delete |
+| `id`      | string  | The record ID of the user to delete |
 
 ## Request headers
 

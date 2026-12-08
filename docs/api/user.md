@@ -21,7 +21,7 @@ Sample `user` resource
     "last_name": "Leblanc",
     "first_name": "Alix",
     "email": "a.leblanc@example.com",  
-    "id": 1
+    "id": "1"
 }
 ```
 
@@ -30,7 +30,7 @@ Sample `user` resource
 | `last_name` | string | yes  | Last name of the user. |
 | `first_name` | string | yes | First name of the user. | 
 | `email`      | string | yes | Email address of the user. | 
-| `id` | integer | yes | ID of the user. |
+| `id` | string  | yes | ID of the user. Always a string, such as `"1"` or a generated value like `"1d1b"`. |
 
 ## Operations
 
