@@ -40,26 +40,26 @@ After completing set up - ***including*** creating and checking out a test branc
    
 
    ```json
-   [   
-      {
-      "user_id": 2,
-      "title": "Gigi",
-      "author": "Colette",
-      "read_status": "reading",
-      "rating": null,
-      "book_status": "bookshelf",
-      "id": "1"
-     },
-     {
-       "user_id": 1,
-       "title": "Anna Karenina",
-       "author": "Leo Tolstoy",
-       "read_status": "read",
-       "rating": 4,
-       "book_status": "loaned",
-       "id": "2"
-     },
-     ...
+   [
+       {
+           "user_id": 2,
+           "title": "Gigi",
+           "author": "Colette",
+           "read_status": "reading",
+           "rating": null,
+           "book_status": "bookshelf",
+           "id": "1"
+       },
+       {
+           "user_id": 1,
+           "title": "Anna Karenina",
+           "author": "Leo Tolstoy",
+           "read_status": "read",
+           "rating": 4,
+           "book_status": "loaned",
+           "id": "2"
+       },
+       ...
    ]
    ```
 
