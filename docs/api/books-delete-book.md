@@ -16,7 +16,7 @@ DELETE
 
 | Parameter name  | Type    | Description                         |
 | -------------- | ------- | ----------------------------------- |
-| `id`      | integer | The record ID of the book to delete |
+| `id`      | string  | The record ID of the book to delete |
 
 ## Request headers
 

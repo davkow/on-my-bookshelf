@@ -42,7 +42,7 @@ The POST body should look something like this. You can change the values of each
 
 ```json
 {
-    "user_id": "7",
+    "user_id": 7,
     "title": "The Great Gatsby",
     "author": "F. Scott Fitzgerald"
 }
@@ -59,7 +59,7 @@ The title and author are same as what was used in the **Request body**. The `id`
 ```json
 {
     "id": "9af1",
-    "user_id": "7",
+    "user_id": 7,
     "title": "The Great Gatsby",
     "author": "F. Scott Fitzgerald"
 }

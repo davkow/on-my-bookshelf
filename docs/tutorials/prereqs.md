@@ -66,13 +66,13 @@ Instructions: [Forking a repository](https://docs.github.com/en/pull-requests/co
             "last_name": "Leblanc",
             "first_name": "Alix",
             "email": "a.leblanc@example.com",
-            "id": 1
+            "id": "1"
         },
         {
             "last_name": "Michaud",
             "first_name": "Genevieve",
             "email": "g.michaud@example.com",
-            "id": 2
+            "id": "2"
         },
         ...
     ]

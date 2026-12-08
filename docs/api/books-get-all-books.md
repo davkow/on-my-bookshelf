@@ -42,7 +42,7 @@ None
       "read_status": "reading",
       "rating": null,
       "book_status": "bookshelf",
-      "id": 1
+      "id": "1"
     },
     {
       "user_id": 1,
@@ -51,7 +51,7 @@ None
       "read_status": "read",
       "rating": 4,
       "book_status": "loaned",
-      "id": 2
+      "id": "2"
     },
     ...
 ]
