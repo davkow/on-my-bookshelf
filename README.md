@@ -5,3 +5,6 @@ This repository contains documentation for an imaginary RESTful API service crea
 Use to track your books: what you've read, lent out, and also add your own rating. This API can be integrated with applications that allow people to track their books. 
 
 For the API documentation, see [on-my-bookshelf API](https://davkow.github.io/on-my-bookshelf/)
+
+
+For a one-page summary of every endpoint, field, and status code, see the [Quick reference](https://davkow.github.io/on-my-bookshelf/docs/quick-reference.html).

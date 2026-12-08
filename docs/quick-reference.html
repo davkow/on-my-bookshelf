@@ -1,0 +1,244 @@
+<title>on-my-bookshelf Quick Reference</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: three bands (service-wide facts, one tree per resource, errors).
+     Each tree reads resource > object > fields, and resource > operations > request parts > status codes. */
+  :root {
+    --font-text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    --bg: #f2f4f1;
+    --surface: #ffffff;
+    --fg: #16201b;
+    --muted: #52615a;
+    --line: #b4c1b9;
+    --chip: #e8edea;
+    --accent: #243b6b;
+    --on-accent: #ffffff;
+
+    --get-fg: #0a5a85;    --get-bg: #e0eff8;
+    --post-fg: #16603a;   --post-bg: #dff2e5;
+    --patch-fg: #7d4a00;  --patch-bg: #faebcc;
+    --delete-fg: #9d2019; --delete-bg: #fae2df;
+    --none-fg: #52615a;   --none-bg: #e3e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1512; --surface: #17201b; --fg: #e4ece7; --muted: #a2b3aa; --line: #3a4c42;
+      --chip: #212d26; --accent: #b3c4f2; --on-accent: #0f1512;
+      --get-fg: #8fcff2;    --get-bg: #12303f;
+      --post-fg: #8fdaa8;   --post-bg: #143221;
+      --patch-fg: #f2c071;  --patch-bg: #3a2b0c;
+      --delete-fg: #f5a39b; --delete-bg: #3d1714;
+      --none-fg: #a2b3aa;   --none-bg: #232e28;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1512; --surface: #17201b; --fg: #e4ece7; --muted: #a2b3aa; --line: #3a4c42;
+    --chip: #212d26; --accent: #b3c4f2; --on-accent: #0f1512;
+    --get-fg: #8fcff2;    --get-bg: #12303f;
+    --post-fg: #8fdaa8;   --post-bg: #143221;
+    --patch-fg: #f2c071;  --patch-bg: #3a2b0c;
+    --delete-fg: #f5a39b; --delete-bg: #3d1714;
+    --none-fg: #a2b3aa;   --none-bg: #232e28;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.5 var(--font-text);
+    padding-block: 28px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  code, .ftype, .path { font-family: var(--font-mono); font-size: 0.87em; }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* ---- header ---- */
+  header h1 { font-size: clamp(1.7rem, 4.2vw, 2.4rem); line-height: 1.15; margin: 0 0 6px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  header .sub { margin: 0 0 14px; color: var(--muted); font-size: 1.05rem; }
+  header .lede { margin: 0 0 18px; max-width: 68ch; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 0.85rem; color: var(--muted); }
+  .legend .item { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* ---- bands ---- */
+  .band { margin-top: 34px; }
+  .band > h2.band-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; margin: 0 0 12px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .svc, .resource, .errs-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 14px; min-width: 0; }
+  .svc h3 { margin: 0 0 8px; font-size: 0.95rem; font-weight: 600; }
+
+  /* ---- node kinds ---- */
+  .kind { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; opacity: 0.85; }
+  .res-head { margin: 0 0 8px; font-size: 1rem; }
+  .res-head a { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--on-accent); text-decoration: none; padding: 6px 12px; border-radius: 6px; }
+  .res-head code { font-size: 1rem; font-weight: 500; }
+  .node { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; text-decoration: none; min-width: 0; }
+  .node.obj { border: 1.5px solid var(--accent); color: var(--accent); padding: 3px 10px; border-radius: 6px; background: transparent; }
+  .node.obj b { font-family: var(--font-mono); font-weight: 500; font-size: 0.95rem; }
+  .node.op { background: var(--surface); border: 1px solid var(--line); padding: 3px 10px 3px 4px; border-radius: 6px; }
+  .node.op .what { font-weight: 500; }
+  .node.op:hover, .node.obj:hover { border-color: var(--accent); }
+  .node.op:hover .what { text-decoration: underline; text-underline-offset: 3px; }
+  .verb { display: inline-block; min-width: 4.4em; text-align: center; font: 600 0.72rem/1 var(--font-mono); letter-spacing: 0.04em; padding: 5px 6px; border-radius: 4px; }
+  .verb.get { color: var(--get-fg); background: var(--get-bg); }
+  .verb.post { color: var(--post-fg); background: var(--post-bg); }
+  .verb.patch { color: var(--patch-fg); background: var(--patch-bg); }
+  .verb.delete { color: var(--delete-fg); background: var(--delete-bg); }
+  .path { font-weight: 500; }
+  .gl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 2px; }
+
+  .fname a { text-decoration: none; font-weight: 500; }
+  .fname a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ftype { color: var(--muted); }
+  .flag { font-size: 0.74rem; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); }
+  .flag.required { font-weight: 600; border-color: var(--fg); }
+  .flag.optional { color: var(--muted); }
+  .flag.generated { color: var(--muted); font-style: italic; }
+  .enums { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+  .enum { font: 400 0.8rem var(--font-mono); background: var(--chip); padding: 1px 7px; border-radius: 4px; }
+  .note { color: var(--muted); font-size: 0.85rem; }
+  .more { font-size: 0.82rem; color: var(--accent); text-underline-offset: 3px; }
+  .more.strong { font-weight: 600; font-size: 0.95rem; }
+  .row code { background: var(--chip); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+  .row code.fname, .row code.path { background: none; padding: 0; }
+
+  .pill { display: inline-flex; gap: 6px; align-items: baseline; font-size: 0.8rem; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .pill b { font-family: var(--font-mono); font-weight: 600; }
+  .pill.c2 { color: var(--post-fg); background: var(--post-bg); }
+  .pill.c4 { color: var(--patch-fg); background: var(--patch-bg); }
+  .pill.c5 { color: var(--delete-fg); background: var(--delete-bg); }
+  .pill.cn { color: var(--none-fg); background: var(--none-bg); }
+
+  /* ---- tree connectors ---- */
+  .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+  .tree { margin-left: 12px; }
+  .tree ul { margin-left: 12px; }
+  .tree li { position: relative; padding: 3px 0 3px 20px; }
+  .tree li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1.5px solid var(--line); }
+  .tree li:last-child::before { bottom: auto; height: 18px; }
+  .tree li::after { content: ""; position: absolute; left: 0; top: 18px; width: 14px; border-top: 1.5px solid var(--line); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 30px; min-width: 0; }
+  .svc .tree { margin-left: 4px; }
+
+  /* ---- errors ---- */
+  .errs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; }
+  .errs li { display: flex; gap: 12px; align-items: baseline; min-width: 0; }
+  .errs .pill { min-width: 3.2em; justify-content: center; flex: none; }
+  .errs li:last-child .pill { min-width: 0; }
+  .etext { min-width: 0; color: var(--muted); }
+  .etext b { color: var(--fg); font-weight: 600; }
+  .errs-box .more { display: inline-block; margin-top: 12px; }
+
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+  footer p { margin: 0 0 6px; max-width: 72ch; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; }
+  footer a { color: var(--accent); text-underline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    .svc-grid, .res-grid, .errs { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .svc, .resource, .errs-box { padding: 14px 12px 12px; }
+    .tree li { padding-left: 16px; }
+    .tree li::after { width: 10px; }
+    .tree ul { margin-left: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>on-my-bookshelf API</h1>
+    <p class="sub">Quick reference</p>
+    <p class="lede">Every resource, field, operation, and status code in the API, on one page. Select a linked name to open its reference page, or press Ctrl+F (Cmd+F on a Mac) to find an element.</p>
+    <div class="legend" role="group" aria-label="How to read the diagram">
+      <span class="item"><span class="kind" style="background:var(--accent);color:var(--on-accent);padding:3px 8px;border-radius:4px">Resource</span> a base path</span>
+      <span class="item"><span class="kind" style="border:1.5px solid var(--accent);color:var(--accent);padding:2px 8px;border-radius:4px">Object</span> its JSON shape</span>
+      <span class="item"><span class="verb get">GET</span><span class="verb post">POST</span><span class="verb patch">PATCH</span><span class="verb delete">DELETE</span></span>
+      <span class="item"><span class="flag required">required</span><span class="flag optional">optional</span><span class="flag generated">generated</span></span>
+      <span class="item"><span class="pill c2"><b>2xx</b></span><span class="pill c4"><b>4xx</b></span><span class="pill c5"><b>5xx</b></span></span>
+    </div>
+  </header>
+
+  <main>
+    <div class="band">
+      <h2 class="band-label">Applies to every request</h2>
+      
+<div class="svc-grid">
+  <section class="svc" aria-labelledby="svc-url">
+    <h3 id="svc-url">Base URL</h3>
+    <ul class="tree"><li><div class="row"><code>{server_url}</code></div>
+      <ul><li><div class="row"><span class="gl">Local test</span><code>http://localhost:3000</code></div></li></ul></li></ul>
+  </section>
+  <section class="svc" aria-labelledby="svc-auth">
+    <h3 id="svc-auth">Authentication</h3>
+    <ul class="tree"><li><div class="row"><a class="more strong" href="https://davkow.github.io/on-my-bookshelf/docs/api/quickstart.html#security" target="_blank" rel="noopener">HTTP Basic</a></div>
+      <ul>
+        <li><div class="row"><span class="gl">Header</span><code>Authorization: Basic &lt;base64 of username:password&gt;</code></div></li>
+        <li><div class="row"><span class="note">The mock service accepts any credentials.</span></div></li>
+      </ul></li></ul>
+  </section>
+  <section class="svc" aria-labelledby="svc-hdr">
+    <h3 id="svc-hdr">Request headers</h3>
+    <ul class="tree"><li><div class="row"><code>Content-Type: application/json</code></div>
+      <ul><li><div class="row"><span class="flag required">required</span><span class="note">POST and PATCH</span></div></li></ul></li>
+      <li><div class="row"><code>Accept: application/json</code></div>
+      <ul><li><div class="row"><span class="flag optional">optional</span><span class="note">DELETE</span></div></li></ul></li></ul>
+  </section>
+</div>
+    </div>
+
+    <div class="band">
+      <h2 class="band-label">Resources</h2>
+      <div class="res-grid">
+        
+<section class="resource" id="users" aria-labelledby="users-h">
+  <h2 class="res-head" id="users-h"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html" target="_blank" rel="noopener"><span class="kind">Resource</span><code>/users</code></a></h2>
+  <ul class="tree">
+    <li><div class="row"><a class="node obj" href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html" target="_blank" rel="noopener"><span class="kind">Object</span><b>user</b></a></div>
+      <ul><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html" target="_blank" rel="noopener">id</a></code><span class="ftype">string</span><span class="flag generated">generated</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html" target="_blank" rel="noopener">first_name</a></code><span class="ftype">string</span><span class="flag required">required</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html" target="_blank" rel="noopener">last_name</a></code><span class="ftype">string</span><span class="flag required">required</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html" target="_blank" rel="noopener">email</a></code><span class="ftype">string</span><span class="flag required">required</span></div></li></ul></li>
+    <li><div class="row"><span class="gl">Operations</span></div>
+      <ul><li><div class="row"><a class="node op" href="https://davkow.github.io/on-my-bookshelf/docs/api/users-get-all-users.html" target="_blank" rel="noopener"><span class="verb get">GET</span><code class="path">/users</code><span class="what">Get all users</span></a></div><ul><li><div class="row"><span class="gl">Filters</span><code>?id</code><code>?email</code><code>?first_name</code><code>?last_name</code><span class="note">case-sensitive</span><a class="more" href="https://davkow.github.io/on-my-bookshelf/docs/tutorials/search-for-a-user-by-email.html" target="_blank" rel="noopener">Tutorial</a></div></li><li><div class="row"><span class="gl">Returns</span><span class="pill c2"><b>200</b> OK</span><span class="pill c4"><b>404</b> Not found</span></div></li></ul></li><li><div class="row"><a class="node op" href="https://davkow.github.io/on-my-bookshelf/docs/api/users-add-a-new-user.html" target="_blank" rel="noopener"><span class="verb post">POST</span><code class="path">/users</code><span class="what">Add a new user</span></a></div><ul><li><div class="row"><span class="gl">Request body</span><span class="ftype">JSON</span></div><ul><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html" target="_blank" rel="noopener">first_name</a></code><span class="ftype">string</span><span class="flag required">required</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html" target="_blank" rel="noopener">last_name</a></code><span class="ftype">string</span><span class="flag required">required</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html" target="_blank" rel="noopener">email</a></code><span class="ftype">string</span><span class="flag required">required</span><span class="note">must be unique</span></div></li></ul></li><li><div class="row"><span class="gl">Returns</span><span class="pill c2"><b>201</b> Created</span><span class="pill c5"><b>500</b> Invalid JSON</span><span class="note">Response includes the generated id.</span></div></li></ul></li><li><div class="row"><a class="node op" href="https://davkow.github.io/on-my-bookshelf/docs/api/users-update-a-user-property.html" target="_blank" rel="noopener"><span class="verb patch">PATCH</span><code class="path">/users/{id}</code><span class="what">Update a user property</span></a></div><ul><li><div class="row"><span class="gl">Path</span><code>{id}</code><span class="ftype">string</span></div></li><li><div class="row"><span class="gl">Request body</span><span class="ftype">JSON</span><span class="note">Send only the fields you change.</span></div><ul><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html" target="_blank" rel="noopener">first_name</a></code><span class="ftype">string</span><span class="flag optional">optional</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html" target="_blank" rel="noopener">last_name</a></code><span class="ftype">string</span><span class="flag optional">optional</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html" target="_blank" rel="noopener">email</a></code><span class="ftype">string</span><span class="flag optional">optional</span></div></li></ul></li><li><div class="row"><span class="gl">Returns</span><span class="pill c2"><b>200</b> OK</span><span class="pill c4"><b>404</b> Not found</span></div></li></ul></li><li><div class="row"><a class="node op" href="https://davkow.github.io/on-my-bookshelf/docs/api/users-delete-user.html" target="_blank" rel="noopener"><span class="verb delete">DELETE</span><code class="path">/users/{id}</code><span class="what">Delete a user</span></a></div><ul><li><div class="row"><span class="gl">Path</span><code>{id}</code><span class="ftype">string</span></div></li><li><div class="row"><span class="gl">Returns</span><span class="pill c2"><b>200</b> Success</span><span class="pill c2"><b>202</b> Accepted</span><span class="pill c2"><b>204</b> No content</span><span class="pill c4"><b>404</b> Not found</span></div></li></ul></li></ul></li>
+  </ul>
+</section>
+        
+<section class="resource" id="books" aria-labelledby="books-h">
+  <h2 class="res-head" id="books-h"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener"><span class="kind">Resource</span><code>/books</code></a></h2>
+  <ul class="tree">
+    <li><div class="row"><a class="node obj" href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener"><span class="kind">Object</span><b>book</b></a></div>
+      <ul><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">id</a></code><span class="ftype">string</span><span class="flag generated">generated</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">user_id</a></code><span class="ftype">integer</span><span class="flag required">required</span><span class="note">must match a user id</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">title</a></code><span class="ftype">string</span><span class="flag required">required</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">author</a></code><span class="ftype">string</span><span class="flag required">required</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">read_status</a></code><span class="ftype">string | null</span><span class="flag optional">optional</span><span class="enums"><span class="enum">read</span><span class="enum">reading</span><span class="enum">toread</span></span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">rating</a></code><span class="ftype">integer | null</span><span class="flag optional">optional</span><span class="enums"><span class="enum">1–5</span></span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">book_status</a></code><span class="ftype">string</span><span class="flag optional">optional</span><span class="enums"><span class="enum">bookshelf</span><span class="enum">borrowed</span><span class="enum">loaned</span></span></div></li></ul></li>
+    <li><div class="row"><span class="gl">Operations</span></div>
+      <ul><li><div class="row"><a class="node op" href="https://davkow.github.io/on-my-bookshelf/docs/api/books-get-all-books.html" target="_blank" rel="noopener"><span class="verb get">GET</span><code class="path">/books</code><span class="what">Get all books</span></a></div><ul><li><div class="row"><span class="gl">Filters</span><code>?user_id</code><a class="more" href="https://davkow.github.io/on-my-bookshelf/docs/tutorials/get-books-for-a-user.html" target="_blank" rel="noopener">Tutorial</a></div></li><li><div class="row"><span class="gl">Returns</span><span class="pill c2"><b>200</b> Success</span></div></li></ul></li><li><div class="row"><a class="node op" href="https://davkow.github.io/on-my-bookshelf/docs/api/books-create-a-new-book.html" target="_blank" rel="noopener"><span class="verb post">POST</span><code class="path">/books</code><span class="what">Create a new book</span></a></div><ul><li><div class="row"><span class="gl">Request body</span><span class="ftype">JSON</span></div><ul><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">user_id</a></code><span class="ftype">integer</span><span class="flag required">required</span><span class="note">must match a user id</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">title</a></code><span class="ftype">string</span><span class="flag required">required</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">author</a></code><span class="ftype">string</span><span class="flag required">required</span></div></li></ul></li><li><div class="row"><span class="gl">Returns</span><span class="pill c2"><b>201</b> Created</span><span class="pill c5"><b>500</b> Invalid JSON</span><span class="note">Response includes the generated id.</span></div></li></ul></li><li><div class="row"><a class="node op" href="https://davkow.github.io/on-my-bookshelf/docs/api/books-update-a-book-property.html" target="_blank" rel="noopener"><span class="verb patch">PATCH</span><code class="path">/books/{id}</code><span class="what">Update a book property</span></a></div><ul><li><div class="row"><span class="gl">Path</span><code>{id}</code><span class="ftype">string</span></div></li><li><div class="row"><span class="gl">Request body</span><span class="ftype">JSON</span><span class="note">Send only the fields you change.</span></div><ul><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">title</a></code><span class="ftype">string</span><span class="flag optional">optional</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">author</a></code><span class="ftype">string</span><span class="flag optional">optional</span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">read_status</a></code><span class="ftype">string | null</span><span class="flag optional">optional</span><span class="enums"><span class="enum">read</span><span class="enum">reading</span><span class="enum">toread</span></span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">rating</a></code><span class="ftype">integer | null</span><span class="flag optional">optional</span><span class="enums"><span class="enum">1–5</span></span></div></li><li><div class="row"><code class="fname"><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html" target="_blank" rel="noopener">book_status</a></code><span class="ftype">string</span><span class="flag optional">optional</span><span class="enums"><span class="enum">bookshelf</span><span class="enum">borrowed</span><span class="enum">loaned</span></span></div></li></ul></li><li><div class="row"><span class="gl">Returns</span><span class="pill c2"><b>200</b> OK</span><span class="pill c4"><b>404</b> Not found</span></div></li></ul></li><li><div class="row"><a class="node op" href="https://davkow.github.io/on-my-bookshelf/docs/api/books-delete-book.html" target="_blank" rel="noopener"><span class="verb delete">DELETE</span><code class="path">/books/{id}</code><span class="what">Delete a book</span></a></div><ul><li><div class="row"><span class="gl">Path</span><code>{id}</code><span class="ftype">string</span></div></li><li><div class="row"><span class="gl">Returns</span><span class="pill c2"><b>200</b> Success</span><span class="pill c2"><b>202</b> Accepted</span><span class="pill c2"><b>204</b> No content</span><span class="pill c4"><b>404</b> Not found</span></div></li></ul></li></ul></li>
+  </ul>
+</section>
+      </div>
+    </div>
+
+    <div class="band">
+      <h2 class="band-label">Errors and status codes</h2>
+      <div class="errs-box">
+        <ul class="errs"><li><span class="pill c2"><b>200</b></span><span class="etext"><b>OK</b> The request succeeded.</span></li><li><span class="pill c4"><b>400</b></span><span class="etext"><b>Bad Request</b> A required parameter is missing, the JSON is malformed, or a value has the wrong format.</span></li><li><span class="pill c4"><b>404</b></span><span class="etext"><b>Not Found</b> The URL is wrong, or the record does not exist.</span></li><li><span class="pill c4"><b>405</b></span><span class="etext"><b>Method Not Allowed</b> The endpoint does not support that HTTP method.</span></li><li><span class="pill c5"><b>500</b></span><span class="etext"><b>Internal Server Error</b> The server hit an unexpected condition.</span></li><li><span class="pill c5"><b>503</b></span><span class="etext"><b>Service Unavailable</b> The server is overloaded or short of resources.</span></li><li><span class="pill cn"><b>ECONNREFUSED</b></span><span class="etext"><b>No status code</b> The service is offline, or the port or host is wrong. Start the service and try again.</span></li></ul>
+        <a class="more" href="https://davkow.github.io/on-my-bookshelf/docs/api/error-handling.html" target="_blank" rel="noopener">Handling errors in the reference</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>on-my-bookshelf is a mock API that simulates the REST interface of an imaginary service for tracking books. Fields and status codes follow the reference docs. Filters come from the tutorials.</p>
+    <nav aria-label="Documentation">
+      <a href="https://davkow.github.io/on-my-bookshelf/" target="_blank" rel="noopener">Documentation home</a>
+      <a href="https://davkow.github.io/on-my-bookshelf/docs/api/quickstart.html" target="_blank" rel="noopener">Quickstart</a>
+      <a href="https://github.com/davkow/on-my-bookshelf" target="_blank" rel="noopener">Source on GitHub</a>
+    </nav>
+  </footer>
+</div>
