@@ -24,13 +24,19 @@ Instructions: [Forking a repository](https://docs.github.com/en/pull-requests/co
      ```
      /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
      ```
-* Current version of [json-server](https://www.npmjs.com/package/json-server). 
+* [json-server](https://www.npmjs.com/package/json-server) version `1.0.0-beta.3`.
+
+   **Note**: Install this exact version. In later versions, some filters in these docs, such as `GET /users?id=1`, return no results.
 
    **macOS only**: 
    Steps from the Terminal:
   
-   1. ``brew install git node json-server``
-   2. ``sudo npm install -g json-server``
+   1. ``brew install git node``
+   2. ``sudo npm install -g json-server@1.0.0-beta.3``
+
+   **Windows and Linux**: After you install node.js, run ``npm install -g json-server@1.0.0-beta.3``. On Linux, you might need to add ``sudo`` at the start.
+
+   To check the installed version, run ``json-server --version``. It should display `1.0.0-beta.3`. If you already have a different version, the install command replaces it.
 
 ## Test your development system
 1. Create and checkout a test branch of your fork of the ``on-my-bookshelf`` repo. 

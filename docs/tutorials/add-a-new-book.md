@@ -39,7 +39,7 @@ You can add a new book in the on-my-bookshelf service. To do this, `POST` a new 
 
      ```json 
      {
-        "user_id": 7,
+        "user_id": 1,
         "title": "The Great Gatsby",
         "author": "F. Scott Fitzgerald"  
      }
@@ -55,7 +55,7 @@ You can add a new book in the on-my-bookshelf service. To do this, `POST` a new 
     ```json
     {
         "id": "049d",
-        "user_id": 7,
+        "user_id": 1,
         "title": "The Great Gatsby",
         "author": "F. Scott Fitzgerald"
     }

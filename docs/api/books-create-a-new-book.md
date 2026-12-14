@@ -30,7 +30,7 @@ In the request body, specify a JSON representation of the [`book`](books.md) obj
 
 | Property name     | Type    | Required | Description                | 
 | ----------------- | ------- | -------- | -------------------------- | 
-| `user_id`   | integer | yes      | The ID of the user who owns the book. |
+| `user_id`   | integer or string | yes      | The ID of the user who owns the book. Send a seeded user's ID as an integer, such as `1`, and a generated user ID as a string, such as `"9340"`. |
 | `title`           | string  | yes      | Title of the book.         |
 | `author`          | string  | yes      | Author of the book.        |
 
@@ -42,7 +42,7 @@ The POST body should look something like this. You can change the values of each
 
 ```json
 {
-    "user_id": 7,
+    "user_id": 1,
     "title": "The Great Gatsby",
     "author": "F. Scott Fitzgerald"
 }
@@ -59,7 +59,7 @@ The title and author are same as what was used in the **Request body**. The `id`
 ```json
 {
     "id": "9af1",
-    "user_id": 7,
+    "user_id": 1,
     "title": "The Great Gatsby",
     "author": "F. Scott Fitzgerald"
 }

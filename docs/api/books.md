@@ -33,7 +33,7 @@ Sample `book` resource
 
 | Property name | Type | Required | Description |
 | ------------- | ----------- | ----------- | ---|
-| `user_id` | integer | yes | ID of the user who owns the book. Corresponds to the `id` of a user resource. |
+| `user_id` | integer or string | yes | ID of the user who owns the book. Corresponds to the `id` of a user resource. The seeded users have integer IDs `1` through `4`; send these as integers, such as `1`. Users you create have generated string IDs; send these as strings, such as `"9340"`. |
 | `title` | string | yes | Title of the book. |
 | `author` | string | yes | Author of the book. |
 | `read_status` | string or null | no | Current reading status of the book. Possible values are one of: `read`, `reading`, `toread`, or `null`.  | 
