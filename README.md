@@ -8,3 +8,5 @@ For the API documentation, see [on-my-bookshelf API](https://davkow.github.io/on
 
 
 For a one-page summary of every endpoint, field, and status code, see the [Quick reference](https://davkow.github.io/on-my-bookshelf/docs/quick-reference.html).
+
+For what the service is, when to use it, how to set it up, and common mistakes, see the [Product quick reference](https://davkow.github.io/on-my-bookshelf/docs/product-quick-reference.html).
