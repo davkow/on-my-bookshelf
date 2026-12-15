@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>on-my-bookshelf Product Quick Reference</title>
+<meta name="description" content="What the on-my-bookshelf mock API is, when to use it, how to set it up, common mistakes and their fixes, and what you can do with it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Product quick reference: short, self-contained sections, each with the product name
+     in its heading, so any one section still makes sense on its own.
+     Colors and fonts match quick-reference.html. */
+  :root {
+    --font-text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --bg: #f2f4f1; --surface: #ffffff; --fg: #16201b; --muted: #52615a; --line: #b4c1b9;
+    --chip: #e8edea; --accent: #243b6b; --on-accent: #ffffff;
+    --yes-fg: #16603a; --yes-bg: #dff2e5;
+    --no-fg: #9d2019;  --no-bg: #fae2df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1512; --surface: #17201b; --fg: #e4ece7; --muted: #a2b3aa; --line: #3a4c42;
+      --chip: #212d26; --accent: #b3c4f2; --on-accent: #0f1512;
+      --yes-fg: #8fdaa8; --yes-bg: #143221;
+      --no-fg: #f5a39b;  --no-bg: #3d1714;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1512; --surface: #17201b; --fg: #e4ece7; --muted: #a2b3aa; --line: #3a4c42;
+    --chip: #212d26; --accent: #b3c4f2; --on-accent: #0f1512;
+    --yes-fg: #8fdaa8; --yes-bg: #143221;
+    --no-fg: #f5a39b;  --no-bg: #3d1714;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.55 var(--font-text);
+    padding-block: 28px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  code { font-family: var(--font-mono); font-size: 0.87em; background: var(--chip); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { margin: 6px 0 2px; background: var(--chip); padding: 8px 12px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; font-size: 0.85rem; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  header h1 { font-size: clamp(1.7rem, 4.2vw, 2.4rem); line-height: 1.15; margin: 0 0 6px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  header .sub { margin: 0 0 14px; color: var(--muted); font-size: 1.05rem; }
+  header .lede { margin: 0; max-width: 72ch; }
+
+  section.card { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 16px; }
+  section.card > h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 12px; }
+  h3 { font-size: 0.95rem; font-weight: 600; margin: 0 0 8px; }
+  ul.plain { margin: 0; padding-left: 20px; }
+  ul.plain li { margin: 4px 0; }
+  .note { color: var(--muted); font-size: 0.88rem; }
+
+  /* key facts */
+  dl.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 22px; margin: 0; }
+  dl.facts dt { font-weight: 600; }
+  dl.facts dd { margin: 0; min-width: 0; }
+
+  /* use / don't use */
+  .usegrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .usegrid > div { min-width: 0; }
+  .tag { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .tag.yes { color: var(--yes-fg); background: var(--yes-bg); }
+  .tag.no { color: var(--no-fg); background: var(--no-bg); }
+
+  /* setup */
+  ol.steps { margin: 0; padding-left: 22px; }
+  ol.steps > li { margin: 0 0 12px; padding-left: 4px; }
+  ol.steps > li:last-child { margin-bottom: 0; }
+
+  /* common mistakes */
+  ul.mistakes { list-style: none; margin: 0; padding: 0; }
+  ul.mistakes > li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 6px 22px; padding: 12px 0; border-top: 1px solid var(--line); }
+  ul.mistakes > li:first-child { border-top: 0; padding-top: 2px; }
+  .lbl { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .problem, .fix { min-width: 0; }
+  .fix p { margin: 0 0 4px; }
+
+  /* what you can do */
+  .tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tasks > div { min-width: 0; }
+  .tasks ul { list-style: none; margin: 0; padding: 0; }
+  .tasks li { margin: 6px 0; }
+
+  footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+  footer p { margin: 0 0 6px; max-width: 76ch; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; }
+
+  @media (max-width: 760px) {
+    .usegrid, .tasks, ul.mistakes > li { grid-template-columns: minmax(0, 1fr); }
+    dl.facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    dl.facts dd { margin-bottom: 8px; }
+    section.card { padding: 16px 14px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>on-my-bookshelf service</h1>
+    <p class="sub">Product quick reference</p>
+    <p class="lede">What the on-my-bookshelf mock API is, when to use it, how to set it up, the mistakes people make most often, and what you can do with it. Each item links to the full docs. For every resource, field, operation, and status code, see the <a href="https://davkow.github.io/on-my-bookshelf/docs/quick-reference.html">on-my-bookshelf API quick reference</a>.</p>
+  </header>
+
+  <main>
+    <section class="card" id="key-facts" aria-labelledby="h-key-facts">
+      <h2 id="h-key-facts">on-my-bookshelf key facts</h2>
+      <dl class="facts">
+        <dt>Product</dt>
+        <dd>on-my-bookshelf service API</dd>
+        <dt>What it is</dt>
+        <dd>A mock REST API that simulates an imaginary service for tracking books: what you've read, what you've lent out, and how you rated them.</dd>
+        <dt>Created for</dt>
+        <dd>The <a href="https://www.pce.uw.edu/specializations/api-documentation">Specialization in API Documentation</a> at University of Washington Professional &amp; Continuing Education</dd>
+        <dt>Runs on</dt>
+        <dd><a href="https://www.npmjs.com/package/json-server">json-server</a> version <code>1.0.0-beta.3</code>, on your own computer</dd>
+        <dt>Base URL</dt>
+        <dd><code>http://localhost:3000</code>. The docs call this <code>{server_url}</code>.</dd>
+        <dt>Resources</dt>
+        <dd><a href="https://davkow.github.io/on-my-bookshelf/docs/api/user.html"><code>/users</code></a> and <a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html"><code>/books</code></a></dd>
+        <dt>Data</dt>
+        <dd>The file <code>api/on-my-bookshelf_simplified-db-source.json</code>, which starts with 4 users and 4 books</dd>
+        <dt>Format</dt>
+        <dd>JSON requests and responses</dd>
+        <dt>Authentication</dt>
+        <dd>The reference pages list HTTP Basic Auth to show how a real service would work. The mock doesn't check credentials, so the tutorials leave out the <code>Authorization</code> header. <a href="https://davkow.github.io/on-my-bookshelf/docs/api/quickstart.html#security">Security</a></dd>
+      </dl>
+    </section>
+
+    <section class="card" id="when-to-use" aria-labelledby="h-when-to-use">
+      <h2 id="h-when-to-use">When to use on-my-bookshelf</h2>
+      <div class="usegrid">
+        <div>
+          <span class="tag yes">Use on-my-bookshelf when</span>
+          <ul class="plain">
+            <li>You're learning to make REST API calls with curl or Postman.</li>
+            <li>You're working through the <a href="https://davkow.github.io/on-my-bookshelf/">on-my-bookshelf tutorials</a>.</li>
+            <li>You want to try requests against a small, predictable set of data.</li>
+            <li>You're testing whether documented request and response examples match what an API returns.</li>
+          </ul>
+        </div>
+        <div>
+          <span class="tag no">Don't use on-my-bookshelf when</span>
+          <ul class="plain">
+            <li>You need authentication that's enforced. The mock accepts any credentials, or none.</li>
+            <li>You need the API to validate data. It doesn't enforce required fields, value ranges, or links between records.</li>
+            <li>You need data that other people or apps can reach. The service runs only on your computer at <code>localhost</code>.</li>
+            <li>You're building a production app. Use a real back-end service instead.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="setup" aria-labelledby="h-setup">
+      <h2 id="h-setup">on-my-bookshelf setup</h2>
+      <ol class="steps">
+        <li><strong>Install node.js and json-server <code>1.0.0-beta.3</code>.</strong> Install this exact version: in later versions, some filters in the docs return no results. On macOS, start the command with <code>sudo</code>.
+          <pre><code>npm install -g json-server@1.0.0-beta.3</code></pre>
+          <a href="https://davkow.github.io/on-my-bookshelf/docs/tutorials/prereqs.html">Prerequisites</a></li>
+        <li><strong>Fork and clone the <a href="https://github.com/davkow/on-my-bookshelf">on-my-bookshelf repo</a>,</strong> then create a working branch for the tutorials.</li>
+        <li><strong>Start the service from the repo's <code>api</code> folder</strong>, and leave that window open while you work.
+          <pre><code>cd on-my-bookshelf/api
+json-server -w on-my-bookshelf_simplified-db-source.json</code></pre>
+          <span class="note">json-server may print a notice that <code>--watch/-w</code> can be omitted. You can ignore it.</span></li>
+        <li><strong>Make a test call.</strong> A list of 4 users means the service is working.
+          <pre><code>curl http://localhost:3000/users</code></pre></li>
+        <li><strong>Send JSON headers.</strong> Add <code>Content-Type: application/json</code> to <code>POST</code> and <code>PATCH</code> requests. <a href="https://davkow.github.io/on-my-bookshelf/docs/api/quickstart.html">Quickstart</a></li>
+      </ol>
+      <p class="note" style="margin:12px 0 0">Tools: curl, or the <a href="https://www.postman.com/downloads/">Postman desktop app</a>. Postman on the web can't reach <code>localhost</code>.</p>
+    </section>
+
+    <section class="card" id="common-mistakes" aria-labelledby="h-common-mistakes">
+      <h2 id="h-common-mistakes">on-my-bookshelf common mistakes</h2>
+      <ul class="mistakes">
+        <li>
+          <div class="problem"><span class="lbl">Problem</span><code>curl: (7) Failed to connect to localhost port 3000</code> or <code>ECONNREFUSED</code></div>
+          <div class="fix"><span class="lbl">Fix</span><p>The service isn't running. Start it from the <code>api</code> folder with <code>json-server -w on-my-bookshelf_simplified-db-source.json</code>, and keep that window open.</p><a href="https://davkow.github.io/on-my-bookshelf/docs/api/error-handling.html">Handling errors</a></div>
+        </li>
+        <li>
+          <div class="problem"><span class="lbl">Problem</span><code>Error: listen EADDRINUSE: address already in use 0.0.0.0:3000</code></div>
+          <div class="fix"><span class="lbl">Fix</span><p>The service is already running in another window. Use that one, or stop it with Ctrl+C and start it again.</p></div>
+        </li>
+        <li>
+          <div class="problem"><span class="lbl">Problem</span><code>GET /users?id=1</code> returns <code>[]</code></div>
+          <div class="fix"><span class="lbl">Fix</span><p>You have a different version of json-server. Run <code>json-server --version</code>. If it doesn't show <code>1.0.0-beta.3</code>, run <code>npm install -g json-server@1.0.0-beta.3</code>.</p><a href="https://davkow.github.io/on-my-bookshelf/docs/tutorials/prereqs.html">Prerequisites</a></div>
+        </li>
+        <li>
+          <div class="problem"><span class="lbl">Problem</span>A filter returns <code>[]</code> for a user who exists</div>
+          <div class="fix"><span class="lbl">Fix</span><p>Filters match exact, case-sensitive values. <code>?last_name=leblanc</code> returns <code>[]</code>; <code>?last_name=Leblanc</code> finds the user.</p><a href="https://davkow.github.io/on-my-bookshelf/docs/tutorials/search-for-a-user-by-email.html">Search for a user by email, name, or ID</a></div>
+        </li>
+        <li>
+          <div class="problem"><span class="lbl">Problem</span><code>404 Not Found</code> from <code>/user</code> or <code>/book</code></div>
+          <div class="fix"><span class="lbl">Fix</span><p>Resource paths are plural: <code>/users</code> and <code>/books</code>.</p><a href="https://davkow.github.io/on-my-bookshelf/docs/quick-reference.html">API quick reference</a></div>
+        </li>
+        <li>
+          <div class="problem"><span class="lbl">Problem</span><code>404 Not Found</code> from <code>GET</code>, <code>PATCH</code>, or <code>DELETE</code> on <code>/users/{id}</code> or <code>/books/{id}</code></div>
+          <div class="fix"><span class="lbl">Fix</span><p>No record has that ID. List the records first, such as with <code>GET /books</code>, and copy the <code>id</code> from the response.</p><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books-get-all-books.html">Get all books</a></div>
+        </li>
+        <li>
+          <div class="problem"><span class="lbl">Problem</span><code>500</code> with <code>Expected double-quoted property name in JSON</code></div>
+          <div class="fix"><span class="lbl">Fix</span><p>The request body isn't valid JSON. Check for a trailing comma, a missing quotation mark, or a property name without quotation marks, and send the request again.</p><a href="https://davkow.github.io/on-my-bookshelf/docs/api/error-handling.html">Handling errors</a></div>
+        </li>
+        <li>
+          <div class="problem"><span class="lbl">Problem</span>A book was created with missing or invalid values</div>
+          <div class="fix"><span class="lbl">Fix</span><p>The mock doesn't check request bodies. It accepts an empty body, a <code>user_id</code> with no matching user, a <code>rating</code> outside <code>1</code> through <code>5</code>, and fields that aren't in the docs. Check values against the reference before you send them, and confirm the user exists with <code>GET /users/{id}</code>.</p><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books.html">book resource</a></div>
+        </li>
+        <li>
+          <div class="problem"><span class="lbl">Problem</span>Books are left over after you delete their user</div>
+          <div class="fix"><span class="lbl">Fix</span><p>Deleting a user doesn't delete that user's books. Find them with <code>GET /books?user_id={id}</code>, then delete each one with <code>DELETE /books/{id}</code>.</p><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books-delete-book.html">Delete a book</a></div>
+        </li>
+        <li>
+          <div class="problem"><span class="lbl">Problem</span>The starting data has changed after you worked through a tutorial</div>
+          <div class="fix"><span class="lbl">Fix</span><p>json-server saves every <code>POST</code>, <code>PATCH</code>, and <code>DELETE</code> to the data file. To get the original data back, run this from the repo folder:</p>
+            <pre><code>git checkout -- api/on-my-bookshelf_simplified-db-source.json</code></pre>
+            <p>To keep your main branch clean, do tutorials on a working branch.</p></div>
+        </li>
+        <li>
+          <div class="problem"><span class="lbl">Problem</span>Postman requests to <code>http://localhost:3000</code> fail in a web browser</div>
+          <div class="fix"><span class="lbl">Fix</span><p>Postman on the web can't reach <code>localhost</code>. Use the Postman desktop app.</p><a href="https://davkow.github.io/on-my-bookshelf/docs/tutorials/prereqs.html">Prerequisites</a></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" id="what-you-can-do" aria-labelledby="h-what-you-can-do">
+      <h2 id="h-what-you-can-do">What you can do with on-my-bookshelf</h2>
+      <div class="tasks">
+        <div>
+          <h3>Users</h3>
+          <ul>
+            <li><a href="https://davkow.github.io/on-my-bookshelf/docs/api/users-get-all-users.html">List all users.</a></li>
+            <li><a href="https://davkow.github.io/on-my-bookshelf/docs/tutorials/search-for-a-user-by-email.html">Find a user by email, first name, last name, or ID.</a></li>
+            <li><a href="https://davkow.github.io/on-my-bookshelf/docs/tutorials/add-a-new-user.html">Add a new user.</a></li>
+            <li><a href="https://davkow.github.io/on-my-bookshelf/docs/api/users-update-a-user-property.html">Change a user's name or email.</a></li>
+            <li><a href="https://davkow.github.io/on-my-bookshelf/docs/api/users-delete-user.html">Delete a user.</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Books</h3>
+          <ul>
+            <li><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books-get-all-books.html">List all books.</a></li>
+            <li><a href="https://davkow.github.io/on-my-bookshelf/docs/tutorials/get-books-for-a-user.html">Get the books that belong to one user.</a></li>
+            <li><a href="https://davkow.github.io/on-my-bookshelf/docs/tutorials/add-a-new-book.html">Add a book to a user's shelf.</a></li>
+            <li><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books-update-a-book-property.html">Mark a book as read, rate it, or record that it's loaned or borrowed.</a></li>
+            <li><a href="https://davkow.github.io/on-my-bookshelf/docs/api/books-delete-book.html">Delete a book.</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="related-docs" aria-labelledby="h-related-docs">
+      <h2 id="h-related-docs">Related on-my-bookshelf docs</h2>
+      <ul class="plain">
+        <li><a href="https://davkow.github.io/on-my-bookshelf/docs/quick-reference.html">on-my-bookshelf API quick reference</a>: every resource, field, operation, and status code on one page.</li>
+        <li><a href="https://davkow.github.io/on-my-bookshelf/docs/overview.html">Overview</a>: what the service does and where to find each kind of doc.</li>
+        <li><a href="https://davkow.github.io/on-my-bookshelf/docs/api/quickstart.html">Quickstart</a>: set up and make a first API call.</li>
+        <li><a href="https://davkow.github.io/on-my-bookshelf/docs/api/error-handling.html">Handling errors</a>: status codes and their common causes.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>on-my-bookshelf is a mock API that simulates the REST interface of an imaginary service for tracking books. This page summarizes the on-my-bookshelf docs. Its common mistakes were tested against json-server <code>1.0.0-beta.3</code>.</p>
+    <p>Last updated: December 15, 2026</p>
+    <nav aria-label="Documentation">
+      <a href="https://davkow.github.io/on-my-bookshelf/">Documentation home</a>
+      <a href="https://davkow.github.io/on-my-bookshelf/docs/quick-reference.html">API quick reference</a>
+      <a href="https://github.com/davkow/on-my-bookshelf">Source on GitHub</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

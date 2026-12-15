@@ -16,6 +16,12 @@ Get a comprehensive understanding of the service by reading the [Overview](overv
 
 Start using the service by completing set up and making a first API call, which are both covered in the [Quickstart](api/quickstart.md).
 
+## Quick reference
+
+See every resource, field, operation, and status code on one page in the [Quick reference](quick-reference.html).
+
+For what the service is, when to use it, how to set it up, and common mistakes, see the [Product quick reference](product-quick-reference.html).
+
 ## Tutorials
 
 You can learn how to do common tasks with the on-my-bookshelf Service. 
